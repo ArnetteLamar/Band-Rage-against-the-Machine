@@ -1,0 +1,188 @@
+
+:root{
+  --header-bg: #262121;
+  --header-border: #f25050;
+  --nav-link: #ff4444;
+  --nav-link-hover: #ffffff;
+
+  --footer-bg: #111215;
+  --footer-text: #d7d7d7;
+  --footer-link: #f25050;
+
+  /* Tamanho do carrossel (podes mudar) */
+  --car-width: 900px;    
+  --car-height: 420px;   
+}
+
+/* ===== Header / Navbar ===== */
+.site-header{
+  background: var(--header-bg);
+  border-bottom: 2px solid var(--header-border);
+}
+.site-header .nav-link{
+  color: var(--nav-link) !important;
+}
+.site-header .nav-link:hover{
+  color: var(--nav-link-hover) !important;
+}
+.site-header img{ filter: none; }
+
+/* ===== Footer ===== */
+.site-footer{
+  background: var(--footer-bg);
+  color: var(--footer-text);
+  border-top: 2px solid var(--header-border);
+}
+.site-footer a{ color: var(--footer-link) !important; }
+.site-footer a:hover{ opacity: .85; }
+
+/* ===== Cards ===== */
+.card{
+  border: none;
+  transition: transform .3s ease, box-shadow .3s ease;
+  box-shadow: 0 4px 20px rgba(0,0,0,.4);
+}
+.card:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(242,80,80,.25);
+}
+.card-body{
+  background: #f0f0f0;
+  color: #000;
+  border-top: 3px solid #dc3545;
+}
+.card .card-img-top{
+  width: 100%;
+  height: 220px;          
+  object-fit: cover;      
+}
+
+/* Títulos */
+h2, h3{ color:#dc3545; font-weight:700; }
+section .img-fluid{ border:3px solid #dc3545; border-radius:10px; }
+
+/* ===== Carousel compacto e consistente ===== */
+.containerCarousel{
+  width: var(350px);
+  max-width: 100%;
+  height: var(--car-height);
+  margin: 24px auto;           
+}
+.containerCarousel .carousel,
+.containerCarousel .carousel-inner{
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.containerCarousel .carousel-item{
+  width: 100%;
+  height: 100%;
+}
+.containerCarousel .carousel-item img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;           /* todas iguais e sem distorção */
+  object-position: center;
+  display: block;
+}
+
+/* Hover “swap” nas imagens de merch */
+.img-wrapper{ position: relative; overflow: hidden; }
+.img-wrapper .img-hover{
+  position:absolute; inset:0; opacity:0; transition:opacity .35s ease;
+}
+.img-wrapper:hover .img-hover{ opacity:1; }
+.img-wrapper:hover .img-main{ opacity:0; }
+
+/* Botões claros com hover “vermelho” */
+.btn.btn-light.text-dark.border:hover{
+  background:#f25050; color:#fff; border-color:#f25050;
+}
+
+
+section{ margin: 4rem 0; }
+
+
+.feature-card{
+  position: relative;
+  width: 100%;
+  height: 420px;                 
+  margin: 32px auto;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0,0,0,.45);
+  isolation: isolate;           
+}
+
+/* Imagem de fundo  */
+.feature-card .feature-media{
+  position: absolute; inset: 0;
+  background-image: var(--bg);
+  background-size: cover;
+  background-position: center;
+  filter: saturate(1.05) contrast(1.03);
+  z-index: 0;
+}
+
+/* Leve gradiente para dar legibilidade e “puxar” o olhar à direita */
+.feature-card::after{
+  content: "";
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg,
+      rgba(0,0,0,.10) 0%,
+      rgba(0,0,0,.25) 35%,
+      rgba(0,0,0,.55) 60%,
+      rgba(0,0,0,.70) 100%);
+  z-index: 1;
+}
+
+/* Caixa de texto encostada à direita e centrada verticalmente */
+.feature-card .feature-copy{
+  position: absolute;
+  right: clamp(16px, 3vw, 32px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(46%, 520px);        
+  background: rgba(16,17,19,.65);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 14px;
+  padding: clamp(14px, 2vw, 20px);
+  color: #fff;
+  z-index: 2;
+  box-shadow: 0 10px 24px rgba(0,0,0,.35);
+}
+
+/* Tipografia do bloco */
+.feature-card h3{
+  margin: 0 0 6px;
+  color: #f25050;               
+  font-weight: 800;
+}
+.feature-card hr{
+  margin: 8px 0 12px;
+  border-color: rgba(255,255,255,.15);
+}
+.feature-card p{
+  margin: 0;
+  color: #e9eaec;
+  line-height: 1.55;
+}
+
+
+@media (max-width: 768px){
+  .feature-card{ height: 360px; }
+  .feature-card .feature-copy{
+    left: 50%;
+    right: auto;
+    transform: translate(-50%,-50%);
+    width: calc(100% - 28px);
+  }
+}
+@media (max-width: 480px){
+  .feature-card{ height: 300px; }
+}
+
